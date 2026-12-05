@@ -13,7 +13,7 @@ Content-Length: 476
 PASSKEY=000000AC0C0C0F000000000000A00000&stationtype=EasyWeatherV1.7.5&dateutc=2026-03-05+09:56:55&tempinf=67.3&humidityin=47&baromrelin=30.245&baromabsin=30.154&tempf=51.8&humidity=76&winddir=147&windspeedmph=0.4&windgustmph=1.1&maxdailygust=6.9&rainratein=0.000&eventrainin=0.000&hourlyrainin=0.000&dailyrainin=0.000&weeklyrainin=0.000&monthlyrainin=0.000&yearlyrainin=135.969&totalrainin=135.969&solarradiation=48.63&uv=0&vpd=0.093&wh65batt=0&freq=868M&model=WS2900_V2.01.18
 """
 
-TEST_MESSAGE = f'POST /ecowittData HTTP/1.1\r\nHOST: 192.168.1.2\r\nConnection: Close\r\nContent-Type: application/x-www-form-urlencoded\r\r\nContent-Length: 476\r\nPASSKEY=000000AC0C0C0F000000000000A00000&stationtype=EasyWeatherV1.7.5&dateutc=2026-03-05+09:56:55&tempinf=67.3&humidityin=47&baromrelin=30.245&baromabsin=30.154&tempf=51.8&humidity=76&winddir=147&windspeedmph=0.4&windgustmph=1.1&maxdailygust=6.9&rainratein=0.000&eventrainin=0.000&hourlyrainin=0.000&dailyrainin=0.000&weeklyrainin=0.000&monthlyrainin=0.000&yearlyrainin=135.969&totalrainin=135.969&solarradiation=48.63&uv=0&vpd=0.093&wh65batt=0&freq=868M&model=WS2900_V2.01.18'
+TEST_MESSAGE = f'POST /ecowittData HTTP/1.1\r\nHOST: 192.168.1.2\r\nConnection: Close\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 476\r\n\r\nPASSKEY=000000AC0C0C0F000000000000A00000&stationtype=EasyWeatherV1.7.5&dateutc=2026-03-05+09:56:55&tempinf=67.3&humidityin=47&baromrelin=30.245&baromabsin=30.154&tempf=51.8&humidity=76&winddir=147&windspeedmph=0.4&windgustmph=1.1&maxdailygust=6.9&rainratein=0.000&eventrainin=0.000&hourlyrainin=0.000&dailyrainin=0.000&weeklyrainin=0.000&monthlyrainin=0.000&yearlyrainin=135.969&totalrainin=135.969&solarradiation=48.63&uv=0&vpd=0.093&wh65batt=0&freq=868M&model=WS2900_V2.01.18'
 
 # Ensure project root is on sys.path so we can import 'hsl3' and 'src'
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -43,16 +43,12 @@ def main():
         os.system('cls')
     else:
         os.system('clear')
-    print(" === Starting test_14649_weatherdata_ecowitt === ")
+    print(" === Starting test_14649_personal_weatherstation_data === ")
     print(" ")
 
-    config_file = ''
-    if os.path.exists(SRC_DIR / "config_host_healthcheck.json"):
-        config_file = SRC_DIR / "config_host_healthcheck.json"
-    elif os.path.exists(SRC_DIR / "config_host_healthcheck.yaml"):
-        config_file = SRC_DIR / "config_host_healthcheck.yaml"
-    else:
-        raise RuntimeError("No configuration file found for host health check.")
+    config_file = SRC_DIR / "config_personal_weatherstation_data.yaml"
+    if not config_file.exists():
+        raise RuntimeError("No configuration file found for personal weather station data.")
 
     
     hsl3 = Hsl3Framework("14649_weatherdata_ecowitt")
@@ -97,7 +93,7 @@ def main():
         wrapper_node.set_input_value("IN01_DATA", TEST_MESSAGE.encode("ascii"))  # Trigger on_calc with the test message  
     
     print(" ")
-    print(" === End of Testing: 14649_weatherdata_ecowittW: OK === ")
+    print(" === End of Testing: 14649_personal_weatherstation_data: OK === ")
     
 
 

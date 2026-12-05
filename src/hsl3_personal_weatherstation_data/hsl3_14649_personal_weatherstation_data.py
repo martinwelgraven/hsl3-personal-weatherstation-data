@@ -194,14 +194,15 @@ class LogicModule:
             return value
 
     def _kpa_to_bar(self, value: str) -> str:
-        """Convert kPa to bar."""
+        """Convert Ecowitt pressure values from inHg to the selected unit."""
 
-        if self.input_values[3] != 1:
-            return value
         try:
-            hpa_value = float(value)
-            bar = hpa_value * 0.0338639
-            return str(round(bar, 4))
+            inhg_value = float(value)
+            if self.input_values[3] == 1:
+                bar = inhg_value * 0.0338639
+                return str(round(bar, 4))
+            hpa = inhg_value * 33.8639
+            return str(round(hpa, 2))
         except Exception as e:
             self.debug.log(f"Error converting from inHg: {e}")
             return value

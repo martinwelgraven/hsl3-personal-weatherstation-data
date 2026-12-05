@@ -2,21 +2,21 @@ module:
   id: '14649'
   name: Personal Weatherstation Data
   title: 14649 - Personal Weatherstation Data
-  version: 0.2.0
-  version_date: '2026-11-21'
+  version: 0.2.1
+  version_date: '2026-12-05'
   category: IOT Devices
   context: personal_weatherstation_data
   description: |-
     Parses weather data received from a personal weather station.
     Measurements include temperature, humidity, pressure, rainfall, and vapor pressure deficit.
     Unit output is based on the corresponding input fields.
-    
+
     <table><tr><th>Step</th><th>Description</th></tr>
     <tr><td>1</td><td>Create a text communication object in the homeserver.</td></tr>
     <tr><td>1</td><td>Create a receive IP/KNX telegrams(receive) instance in the homeserver and configure it with value as plain text.</td></tr>
     <tr><td>2</td><td>Use the text communication object to feed data into the personal weather station data module.</td></tr>
     </table>
-    
+
     Currently Ecowitt protocol is supported.
     Others may be added in the future.
   note: |-

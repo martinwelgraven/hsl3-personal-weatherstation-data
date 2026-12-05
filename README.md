@@ -5,7 +5,7 @@ In this repository is a Python framework for building HSL3 (HomeServer Logic 3) 
 
 ## Features
 
-- **Weather Data Integration**: Parse Ecowitt and Wunderground weather station data formats
+- **Weather Data Integration**: Parse Ecowitt weather station data
 - **Unit Conversion**: Support for multiple unit systems (Celsius/Fahrenheit, km/h/mph, bar/hPa, mm/inch)
 
 ## Table of Contents
@@ -17,7 +17,6 @@ In this repository is a Python framework for building HSL3 (HomeServer Logic 3) 
 - [Usage](#usage)
 - [HSL3 Concepts](#hsl3-concepts)
 - [Data Formats](#data-formats)
-- [Testing](#testing)
 - [License](#license)
 
 ## Installation
@@ -25,7 +24,7 @@ In this repository is a Python framework for building HSL3 (HomeServer Logic 3) 
 ### Requirements
 
 - Python 3.9.6
-- No external dependencies required (uses Python standard library)
+- Development dependencies: PyYAML and python-dotenv
 
 ### Setup
 
@@ -73,10 +72,18 @@ PASSKEY=000000AC0C0C0F000000000000A00000
 &windgustmph=1.1
 &maxdailygust=6.9
 &rainratein=0.000
+&eventrainin=0.000
+&hourlyrainin=0.000
 &dailyrainin=0.023
+&weeklyrainin=0.000
+&monthlyrainin=0.000
+&yearlyrainin=135.969
+&totalrainin=135.969
 &solarradiation=48.63
 &uv=0
 &vpd=0.093
+&wh65batt=0
+&freq=868M
 &model=WS2900_V2.01.18
 ```
 
@@ -95,10 +102,19 @@ PASSKEY=000000AC0C0C0F000000000000A00000
 | `baromrelin` | float | Relative barometric pressure |
 | `baromabsin` | float | Absolute barometric pressure |
 | `rainratein` | float | Current rain rate |
+| `eventrainin` | float | Rainfall for the current rain event |
+| `hourlyrainin` | float | Rainfall for the current hour |
 | `dailyrainin` | float | Daily rainfall |
+| `weeklyrainin` | float | Weekly rainfall |
+| `monthlyrainin` | float | Monthly rainfall |
+| `yearlyrainin` | float | Yearly rainfall |
+| `totalrainin` | float | Total accumulated rainfall |
 | `solarradiation` | float | Solar radiation intensity |
 | `uv` | int | UV index |
 | `vpd` | float | Vapor Pressure Deficit |
+| `wh65batt` | int/string | Outdoor sensor battery status |
+| `freq` | string | Radio frequency or band |
+| `model` | string | Weather station model |
 
 ### Unit Conversion
 
@@ -115,7 +131,7 @@ Configure unit preferences via configuration inputs. The module supports:
 ### Running Tests
 
 ```bash
-python tests/test_14649_weatherdata_ecowitt.py
+python tests/test_14649_personal_weatherstation_data.py
 ```
 
 ### Test Configuration
