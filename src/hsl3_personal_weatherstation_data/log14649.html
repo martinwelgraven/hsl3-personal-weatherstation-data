@@ -72,12 +72,19 @@
 Measurements include temperature, humidity, pressure, rainfall, and vapor pressure deficit.
 Unit output is based on the corresponding input fields.
 
+<table><tr><th>Step</th><th>Description</th></tr>
+<tr><td>1</td><td>Create a text communication object in the homeserver.</td></tr>
+<tr><td>1</td><td>Create a receive IP/KNX telegrams(receive) instance in the homeserver and configure it with value as plain text.</td></tr>
+<tr><td>2</td><td>Use the text communication object to feed data into the personal weather station data module.</td></tr>
+</table>
+
 Currently Ecowitt protocol is supported.
 Others may be added in the future.</div>
 					<div class="alert-box ibox-hint">
 						<div class="box-title">Note</div>
 						<div class="box-text">
-							<div class="descr">0.1.0 | 18-03-2026 | First version as a hsl3 modules<br>0.2.0 | 21-11-2026 | Updated the dev-framework and help file</div>
+							<div class="descr">0.1.0 | 18-03-2026 | First version as a hsl3 modules
+0.2.0 | 21-11-2026 | Updated the help file and finalized for public release</div>
 						</div>
 					</div>
 				</div>
@@ -162,7 +169,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">1</td>
 								<td class="io-name">PASSKEY</td>
 									<td class="io-init string center"></td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Passkey identifying the Ecowitt station or upload source.</div>
 								</td>
@@ -171,7 +178,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">2</td>
 								<td class="io-name">Stationtype</td>
 									<td class="io-init string center"></td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Reported type of weather station.</div>
 								</td>
@@ -180,7 +187,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">3</td>
 								<td class="io-name">Date UTC</td>
 									<td class="io-init string center"></td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Timestamp of the weather data in UTC.</div>
 								</td>
@@ -189,7 +196,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">4</td>
 								<td class="io-name">Indoor temperature</td>
 									<td class="io-init string center">0.0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Indoor temperature in the unit selected by IN02_TEMP_UNIT.</div>
 								</td>
@@ -198,7 +205,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">5</td>
 								<td class="io-name">Indoor humidity</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Indoor relative humidity, typically expressed as a percentage.</div>
 								</td>
@@ -207,7 +214,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">6</td>
 								<td class="io-name">Relative pressure</td>
 									<td class="io-init string center">0.0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Relative atmospheric pressure in the unit selected by IN04_PRESSURE_UNIT.</div>
 								</td>
@@ -216,7 +223,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">7</td>
 								<td class="io-name">Absolute pressure</td>
 									<td class="io-init string center">0.0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Absolute atmospheric pressure in the unit selected by IN04_PRESSURE_UNIT.</div>
 								</td>
@@ -225,7 +232,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">8</td>
 								<td class="io-name">Temperature</td>
 									<td class="io-init string center">0.0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Outdoor temperature in the unit selected by IN02_TEMP_UNIT.</div>
 								</td>
@@ -234,7 +241,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">9</td>
 								<td class="io-name">Humidity</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Outdoor relative humidity, typically expressed as a percentage.</div>
 								</td>
@@ -243,7 +250,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">10</td>
 								<td class="io-name">Wind direction</td>
 									<td class="io-init string center"></td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Reported wind direction.</div>
 								</td>
@@ -252,7 +259,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">11</td>
 								<td class="io-name">Wind speed</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Current wind speed in the unit selected by IN03_SPEED_UNIT.</div>
 								</td>
@@ -261,7 +268,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">12</td>
 								<td class="io-name">Wind gust</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Current wind gust speed in the unit selected by IN03_SPEED_UNIT.</div>
 								</td>
@@ -270,7 +277,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">13</td>
 								<td class="io-name">Max daily gust</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Maximum wind gust recorded today in the unit selected by IN03_SPEED_UNIT.</div>
 								</td>
@@ -279,7 +286,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">14</td>
 								<td class="io-name">Current rain rate</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Current rainfall rate in the unit selected by IN05_DEPTH_UNIT.</div>
 								</td>
@@ -288,7 +295,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">15</td>
 								<td class="io-name">Event rain</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Rainfall accumulated during the current rain event in the unit selected by IN05_DEPTH_UNIT.</div>
 								</td>
@@ -297,7 +304,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">16</td>
 								<td class="io-name">Hourly rain</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Rainfall accumulated over the current hour in the unit selected by IN05_DEPTH_UNIT.</div>
 								</td>
@@ -306,7 +313,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">17</td>
 								<td class="io-name">Daily rain</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Rainfall accumulated today in the unit selected by IN05_DEPTH_UNIT.</div>
 								</td>
@@ -315,7 +322,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">18</td>
 								<td class="io-name">Weekly rain</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Rainfall accumulated this week in the unit selected by IN05_DEPTH_UNIT.</div>
 								</td>
@@ -324,7 +331,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">19</td>
 								<td class="io-name">Monthly rain</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Rainfall accumulated this month in the unit selected by IN05_DEPTH_UNIT.</div>
 								</td>
@@ -333,7 +340,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">20</td>
 								<td class="io-name">Yearly rain</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Rainfall accumulated this year in the unit selected by IN05_DEPTH_UNIT.</div>
 								</td>
@@ -342,7 +349,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">21</td>
 								<td class="io-name">Total rain</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Total accumulated rainfall in the unit selected by IN05_DEPTH_UNIT.</div>
 								</td>
@@ -351,7 +358,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">22</td>
 								<td class="io-name">Sun</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Reported solar radiation value.</div>
 								</td>
@@ -360,7 +367,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">23</td>
 								<td class="io-name">UV force</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Reported ultraviolet index.</div>
 								</td>
@@ -369,7 +376,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">24</td>
 								<td class="io-name">Vapour Pressure Deficit</td>
 									<td class="io-init string center">0.0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Vapour pressure deficit in the unit selected by IN06_VPD_UNIT.</div>
 								</td>
@@ -378,7 +385,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">25</td>
 								<td class="io-name">Battery</td>
 									<td class="io-init string center">0</td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Reported battery status or level.</div>
 								</td>
@@ -387,7 +394,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">26</td>
 								<td class="io-name">Frequency</td>
 									<td class="io-init string center"></td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Reported radio frequency or frequency band.</div>
 								</td>
@@ -396,7 +403,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">27</td>
 								<td class="io-name">Model</td>
 									<td class="io-init string center"></td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Reported weather station model.</div>
 								</td>
@@ -405,7 +412,7 @@ Others may be added in the future.</div>
 								<td class="io-nr output center">28</td>
 								<td class="io-name">Error</td>
 									<td class="io-init string center"></td>
-								<td class="o-sbc center">False</td>
+								<td class="o-sbc center">sbc</td>
 								<td class="io-descr">
 									<div class="descr">Error information reported with the received weather data.</div>
 								</td>

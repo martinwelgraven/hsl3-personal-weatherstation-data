@@ -107,6 +107,8 @@ class LogicModule:
 
 
     def _is_valid(self, index_or_key, value) -> bool:
+        """Check if the given value is valid for the specified input key."""
+        
         valid_values = []
         if index_or_key in ['IN02_TEMP_UNIT', 'IN03_SPEED_UNIT', 'IN04_PRESSURE_UNIT', 'IN05_DEPTH_UNIT']:
             valid_values = [0, 1]
@@ -119,6 +121,8 @@ class LogicModule:
 
 
     def _split_input(self, payload):
+        """Process the input payload and convert values as needed."""
+
         # Prevent processing of unexpected payloads
         if payload.count('\r\n') <= 0:
             if payload != '':
@@ -177,6 +181,8 @@ class LogicModule:
             
     
     def _mph_to_kmh(self, value: str) -> str:
+        """Convert miles per hour to kilometers per hour."""
+
         if self.input_values[2] != 1:
             return value
         try:
@@ -188,6 +194,8 @@ class LogicModule:
             return value
 
     def _kpa_to_bar(self, value: str) -> str:
+        """Convert kPa to bar."""
+
         if self.input_values[3] != 1:
             return value
         try:
@@ -200,6 +208,8 @@ class LogicModule:
 
     
     def _fahrenheit_to_celsius(self, value: str) -> str:
+        """Convert Fahrenheit to Celsius."""
+
         if self.input_values[1] != 1:
             return value
         try:
@@ -212,6 +222,8 @@ class LogicModule:
 
     
     def _inch_to_mm(self, value: str) -> str:
+        """Convert inches to millimeters."""
+
         if self.input_values[4] != 1:
             return value
         try:
@@ -224,6 +236,8 @@ class LogicModule:
     
     
     def _to_date_string(self, value) -> str:
+        """Convert a datetime string to a local date string."""
+
         from datetime import datetime, timezone
         try:
             dt_value = value.replace('+',' ')
@@ -237,6 +251,8 @@ class LogicModule:
             return value
         
     def _to_winddirection(self, value) -> str:
+        """Convert wind direction in degrees to compass direction."""
+
         try:
             degree = float(value)
             directions = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW']
