@@ -24,7 +24,7 @@ In this repository is a Python framework for building HSL3 (HomeServer Logic 3) 
 
 ### Requirements
 
-- Python 3.9 or higher
+- Python 3.9.6
 - No external dependencies required (uses Python standard library)
 
 ### Setup
@@ -35,51 +35,20 @@ git clone <repository-url>
 cd hsl3-weatherdata-ecowitt
 ```
 
-2. The project is ready to use—no additional package installation needed. All code is self-contained within the `hsl3/` directory.
-
-## Quick Start
-
-### Basic Server Example
-
-```python
-from hsl3.hsl3 import HSL3
-from hsl3.hsl3_server import simple_http_server
-from src.hsl3_14649_weatherdata_ecowitt import LogicModule
-
-# Create HSL3 instance
-hsl3 = HSL3("14649_weatherdata_ecowitt")
-
-# Create logic module from configuration
-logic_module = LogicModule(hsl3)
-
-# Start HTTP server on port 8080
-server, thread = simple_http_server(callback=logic_module.process_data, port=8080)
-
-# Server runs in background thread
-# Send weather data via POST to http://localhost:8080/ecowittData
-```
-
-### Running the Example
-
-```bash
-python tests/test_14649_weatherdata_ecowitt.py
-```
-
-This will start the server and allow you to send test weather data.
-
 ## Project Structure
 
 ```
-hsl3/                              # Core HSL3 framewor
+hsl3/                              # Core HSL3 framework
 │
-src/                               # Generated logic modules
-├── config_weatherdata_ecowitt.json        # Weather data configuration
-├── hsl3_14649_weatherdata_ecowitt.py      # Generated logic module
-├── 14649_weatherdata_ecowitt.hsl          # HSL3 source (if applicable)
-└── log14649.html                          # Html information file
+src/hsl3_personal_weatherstation_data/  # Generated logic modules
+  ├── config_personal_weatherstation_data.yaml        # Weather data configuration
+  ├── hsl3_14649_personal_weatherstation_data.py      # Generated logic module
+  ├── 14649_personal_weatherstation_data.hsl          # HSL3 source (if applicable)
+  └── log14649.html                          # Html information file
+  └── style.css                              # Styles for HTML information file
 │
 tests/                             # Test suite
-└── test_14649_weatherdata_ecowitt.py     # Example test and server demo
+└── test_14649_personal_weatherstation_data.py     # Example test and server demo
 ```
 
 ### Ecowitt Weather Station Format
@@ -155,29 +124,6 @@ Inside the test file, you can enable/disable the HTTP server:
 
 ```python
 use_server = False  # Set to True to start HTTP server during tests
-```
-
-### Testing Your Custom Module
-
-1. Create a test configuration matching your `LogicModule`
-2. Instantiate the module: `logic_module = LogicModule(hsl3)`
-3. Call process methods with sample data
-4. Verify outputs using `hsl3.outputs` dictionary
-
-Example:
-
-```python
-from hsl3.hsl3 import HSL3
-from src.your_logic_module import LogicModule
-
-hsl3 = HSL3("your_module_id")
-logic = LogicModule(hsl3)
-
-# Simulate input data
-logic.process_data(headers, "param1=value1&param2=value2")
-
-# Check outputs
-assert hsl3.outputs["OUT01_KEY"] == "expected_value"
 ```
 
 ## License

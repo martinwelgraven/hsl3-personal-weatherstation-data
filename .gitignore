@@ -208,6 +208,4 @@ __marimo__/
 
 # Other
 .DS_Store
-launch.json
 settings.json
-uv.lock
