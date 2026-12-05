@@ -4,7 +4,7 @@ module:
   title: 14649 - Personal Weatherstation Data
   version: 0.2.0
   version_date: '2026-11-21'
-  category: IOT device data
+  category: IOT Devices
   context: personal_weatherstation_data
   description: |-
     Parses weather data received from a personal weather station.
