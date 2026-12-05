@@ -22,6 +22,7 @@ module:
   note: |-
     0.1.0 | 18-03-2026 | First version as a hsl3 modules
     0.2.0 | 21-11-2026 | Updated the help file and finalized for public release
+    0.2.1 | 05-12-2026 | Fixed inconsistencies in pressure conversion tests
   warning: ""
   inputs:
   - label: Data (x-www-form-urlencoded)
